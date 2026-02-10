@@ -1,19 +1,4 @@
-
-                        <!DOCTYPE html>
-                        <html lang="en">
-                        <head>
-                            <meta charset="UTF-8">
-                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-							<style>
-								body {
-									background-color: white; /* Ensure the iframe has a white background */
-								}
-
-								
-							</style>
-                        </head>
-                        <body>
-                            <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -347,15 +332,15 @@
             <!-- Section 2: Total Cards -->
             <div class="totals-container">
                 <div class="total-card accrual">
-                    <h3>Accrual Revenue</h3>
+                    <h3>Recognized Revenue</h3>
                     <div class="total-amount" id="accrualAmount">$0.00</div>
                 </div>
                 <div class="total-card bill">
-                    <h3>Bill Revenue</h3>
+                    <h3>Billed Revenue</h3>
                     <div class="total-amount" id="billAmount">$0.00</div>
                 </div>
                 <div class="total-card remain">
-                    <h3>Remain Accrual</h3>
+                    <h3>Accrual Revenue</h3>
                     <div class="total-amount" id="remainAmount">$0.00</div>
                 </div>
             </div>
@@ -629,19 +614,19 @@
         }
         // Update total amounts
         function updateTotalAmounts(data) {
-            // Calculate Accrual Revenue (ACCRU journal type with negative amounts)
-            const accrualRevenue = data
+            // Calculate Recognized Revenue (ACCRU journal type with negative amounts)
+            const recognizedRevenue = data
                 .filter(row => row.journalType === 'ACCRU' && row.baseAmount < 0)
                 .reduce((sum, row) => sum + Math.abs(row.baseAmount), 0);
-            // Calculate Bill Revenue (assuming JV or positive reversals)
-            const billRevenue = data
+            // Calculate Billed Revenue (assuming JV or positive reversals)
+            const billedRevenue = data
                 .filter(row => row.journalType === 'JV' || (row.journalType === 'ACCRU' && row.baseAmount > 0))
                 .reduce((sum, row) => sum + Math.abs(row.baseAmount), 0);
-            // Remain Accrual = Accrual Revenue - Bill Revenue
-            const remainAccrual = accrualRevenue - billRevenue;
-            document.getElementById('accrualAmount').textContent = '$' + formatCurrency(accrualRevenue);
-            document.getElementById('billAmount').textContent = '$' + formatCurrency(billRevenue);
-            document.getElementById('remainAmount').textContent = '$' + formatCurrency(remainAccrual);
+            // Accrual Revenue = Recognized Revenue - Billed Revenue
+            const accrualRevenue = recognizedRevenue - billedRevenue;
+            document.getElementById('accrualAmount').textContent = '$' + formatCurrency(recognizedRevenue);
+            document.getElementById('billAmount').textContent = '$' + formatCurrency(billedRevenue);
+            document.getElementById('remainAmount').textContent = '$' + formatCurrency(accrualRevenue);
         }
         // Apply filters
         function applyFilters() {
@@ -688,10 +673,3 @@
     </script>
 </body>
 </html>
-
-							<script>
-                            	
-							</script>
-                        </body>
-                        </html>
-                    
